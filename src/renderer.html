@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Protected URL Viewer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Protected URL Viewer</h1>
+      <p class="subhead">
+        Opens a URL in a separate content-protected window (best effort on macOS).
+      </p>
+
+      <form id="open-form" class="url-form">
+        <label for="url-input">URL</label>
+        <input
+          id="url-input"
+          name="url"
+          type="url"
+          placeholder="https://example.com"
+          required
+          autocomplete="off"
+        />
+        <button type="submit">Open Protected Window</button>
+      </form>
+
+      <section class="notes">
+        <h2>Important</h2>
+        <p>
+          This app enables platform content-protection controls. macOS does not provide
+          guaranteed prevention against every screen recording method.
+        </p>
+        <p>
+          For Google Meet inside this app, allow Camera, Microphone, and Screen Recording
+          permissions for this Electron app in macOS System Settings.
+        </p>
+        <p class="hint">
+          Optional host allowlist: set ALLOWED_HOSTS="example.com,internal.example.com"
+          before running the app.
+        </p>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
